@@ -17,7 +17,7 @@ export default function BreakingNews() {
   if (headlines.length === 0) return null;
 
   return (
-    <div className="bg-gray-100 border-b border-gray-200 py-2 overflow-hidden">
+    <div className="bg-gray-100 dark:bg-black border-b border-gray-200 dark:border-gray-800 py-2 overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 flex items-center">
         <div className="bg-[#ed1c24] text-white text-[10px] font-bold px-3 py-1 rounded-sm mr-4 whitespace-nowrap uppercase tracking-tighter">
           BREAKING NEWS
@@ -33,7 +33,7 @@ export default function BreakingNews() {
             }}
           >
             {headlines.concat(headlines).map((title, i) => (
-              <span key={i} className="text-sm font-medium text-gray-700 hover:text-[#004a99] cursor-pointer">
+              <span key={i} className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#004a99] dark:hover:text-blue-400 cursor-pointer">
                 {title}
               </span>
             ))}

@@ -10,18 +10,22 @@ async function main() {
     where: { email: adminEmail },
   });
 
-  if (!existingAdmin) {
-    const hashedPassword = await bcrypt.hash('admin123', 10);
-    await prisma.user.create({
-      data: {
-        name: 'Administrator',
-        email: adminEmail,
-        password: hashedPassword,
-        role: 'admin',
-      },
-    });
-    console.log('Admin user created: admin@pnn.com / admin123');
-  }
+  const hashedPassword = await bcrypt.hash('admin123', 10);
+  await prisma.user.upsert({
+    where: { email: adminEmail },
+    update: {
+      password: hashedPassword,
+      role: 'admin',
+      name: 'Administrator',
+    },
+    create: {
+      name: 'Administrator',
+      email: adminEmail,
+      password: hashedPassword,
+      role: 'admin',
+    },
+  });
+  console.log('Admin user ensured: admin@pnn.com / admin123');
 
   // Create some initial categories
   const categories = ['Nasional', 'Internasional', 'Ekonomi', 'Olahraga', 'Hiburan', 'Teknologi', 'Gaya Hidup'];

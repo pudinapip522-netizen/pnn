@@ -6,6 +6,12 @@ const API_URL = '/api';
 export const fetchArticles = async (params?: { status?: string; categoryId?: number; authorId?: number }) => {
   try {
     const { data } = await axios.get(`${API_URL}/articles`, { params });
+    
+    if (!Array.isArray(data)) {
+      console.error('API returned non-array data:', data);
+      return MOCK_NEWS;
+    }
+
     // Map backend Article to frontend NewsArticle type if necessary
     return data.map((article: any) => ({
       id: article.id.toString(),

@@ -22,14 +22,14 @@ const CategorySection = ({ title, articles, color = '#004a99', onArticleClick }:
   
   return (
     <section className="mb-12" id={title.toLowerCase()}>
-      <div className="flex items-center justify-between mb-6 border-b-2 border-gray-200">
+      <div className="flex items-center justify-between mb-6 border-b-2 border-gray-200 dark:border-gray-800">
         <h2 
-          className="text-2xl font-black text-gray-900 border-b-2 -mb-[2px] pb-2 uppercase tracking-tight"
+          className="text-2xl font-black text-gray-900 dark:text-white border-b-2 -mb-[2px] pb-2 uppercase tracking-tight"
           style={{ borderColor: color }}
         >
           {title}
         </h2>
-        <a href="#" className="text-sm font-bold text-gray-500 hover:text-gray-900">LIHAT SEMUA</a>
+        <a href="#" className="text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">LIHAT SEMUA</a>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {displayArticles.map(article => (
@@ -47,7 +47,7 @@ const ArticleDetail = ({ article, onBack }: { article: NewsArticle; onBack: () =
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
       <button 
         onClick={onBack}
-        className="flex items-center gap-2 text-gray-600 hover:text-[#004a99] mb-6 font-bold"
+        className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-[#004a99] dark:hover:text-blue-400 mb-6 font-bold"
       >
         <ArrowLeft size={20} /> KEMBALI
       </button>
@@ -57,24 +57,24 @@ const ArticleDetail = ({ article, onBack }: { article: NewsArticle; onBack: () =
           <span className="text-[#ed1c24] font-bold uppercase tracking-widest text-sm mb-4 block">
             {article.category}
           </span>
-          <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-tight mb-6">
+          <h1 className="text-3xl md:text-5xl font-black text-gray-900 dark:text-white leading-tight mb-6">
             {article.title}
           </h1>
           
-          <div className="flex items-center justify-between py-4 border-y border-gray-100 mb-8">
+          <div className="flex items-center justify-between py-4 border-y border-gray-100 dark:border-gray-800 mb-8">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-gray-500">
+              <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center font-bold text-gray-500 dark:text-gray-400">
                 {article.author[0]}
               </div>
               <div>
-                <div className="text-sm font-bold text-gray-900">{article.author}</div>
-                <div className="text-xs text-gray-500">{publishedDate} WIB</div>
+                <div className="text-sm font-bold text-gray-900 dark:text-white">{article.author}</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">{publishedDate} WIB</div>
               </div>
             </div>
-            <div className="flex items-center gap-4 text-gray-400">
-              <Share2 size={20} className="hover:text-[#004a99] cursor-pointer" />
-              <Bookmark size={20} className="hover:text-[#004a99] cursor-pointer" />
-              <MessageCircle size={20} className="hover:text-[#004a99] cursor-pointer" />
+            <div className="flex items-center gap-4 text-gray-400 dark:text-gray-500">
+              <Share2 size={20} className="hover:text-[#004a99] dark:hover:text-blue-400 cursor-pointer" />
+              <Bookmark size={20} className="hover:text-[#004a99] dark:hover:text-blue-400 cursor-pointer" />
+              <MessageCircle size={20} className="hover:text-[#004a99] dark:hover:text-blue-400 cursor-pointer" />
             </div>
           </div>
 
@@ -85,20 +85,20 @@ const ArticleDetail = ({ article, onBack }: { article: NewsArticle; onBack: () =
               className="w-full rounded-lg shadow-lg"
               referrerPolicy="no-referrer"
             />
-            <figcaption className="text-xs text-gray-500 mt-2 italic">
+            <figcaption className="text-xs text-gray-500 dark:text-gray-400 mt-2 italic">
               Foto: PNN NEWS / {article.author}
             </figcaption>
           </figure>
 
-          <div className="prose prose-lg max-w-none text-gray-800 leading-relaxed space-y-6">
+          <div className="prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-200 leading-relaxed space-y-6">
             <p className="font-bold text-xl">{article.summary}</p>
             {article.content.split('\n').map((para, i) => (
               <p key={i}>{para}</p>
             ))}
           </div>
 
-          <div className="mt-12 pt-8 border-t border-gray-100">
-            <h3 className="font-bold text-lg mb-6">BERITA TERKAIT</h3>
+          <div className="mt-12 pt-8 border-t border-gray-100 dark:border-gray-800">
+            <h3 className="font-bold text-lg mb-6 dark:text-white">BERITA TERKAIT</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {MOCK_NEWS.filter(a => a.id !== article.id).slice(0, 2).map(a => (
                 <NewsCard key={a.id} article={a} />
@@ -139,11 +139,11 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
         <div className="animate-pulse flex flex-col items-center">
-          <div className="text-4xl font-black text-[#004a99] mb-4">PNN <span className="text-[#ed1c24]">NEWS</span></div>
-          <div className="w-12 h-1 bg-gray-200 rounded-full overflow-hidden">
-            <div className="w-1/2 h-full bg-[#004a99] animate-[loading_1s_infinite]"></div>
+          <div className="text-4xl font-black text-[#004a99] dark:text-blue-400 mb-4">PNN <span className="text-[#ed1c24]">NEWS</span></div>
+          <div className="w-12 h-1 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+            <div className="w-1/2 h-full bg-[#004a99] dark:bg-blue-600 animate-[loading_1s_infinite]"></div>
           </div>
         </div>
       </div>
@@ -151,7 +151,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900">
+    <div className="min-h-screen bg-white dark:bg-black font-sans text-gray-900 dark:text-gray-100 transition-colors duration-300">
       <Header />
       <BreakingNews />
       
@@ -173,8 +173,8 @@ export default function App() {
                 />
               </div>
               <div className="space-y-0">
-                <div className="flex items-center justify-between mb-4 border-b-2 border-gray-200">
-                  <h2 className="text-lg font-black text-gray-900 border-b-2 border-[#ed1c24] -mb-[2px] pb-1">
+                <div className="flex items-center justify-between mb-4 border-b-2 border-gray-200 dark:border-gray-800">
+                  <h2 className="text-lg font-black text-gray-900 dark:text-white border-b-2 border-[#ed1c24] -mb-[2px] pb-1">
                     PILIHAN REDAKSI
                   </h2>
                 </div>
@@ -200,7 +200,7 @@ export default function App() {
                 />
                 
                 {/* Middle Ad/Banner Placeholder */}
-                <div className="w-full bg-gray-100 h-32 flex items-center justify-center mb-12 rounded border border-gray-200 text-gray-400 text-sm font-bold">
+                <div className="w-full bg-gray-100 dark:bg-black h-32 flex items-center justify-center mb-12 rounded border border-gray-200 dark:border-gray-800 text-gray-400 dark:text-gray-600 text-sm font-bold">
                   ADVERTISEMENT
                 </div>
 

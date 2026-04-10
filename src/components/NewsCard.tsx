@@ -47,7 +47,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({ article, variant = 'vertical
   if (variant === 'horizontal') {
     return (
       <div 
-        className="flex gap-4 py-4 border-b border-gray-100 last:border-0 group cursor-pointer"
+        className="flex gap-4 py-4 border-b border-gray-100 dark:border-gray-800 last:border-0 group cursor-pointer"
         onClick={() => onClick?.(article)}
       >
         <div className="w-1/3 aspect-video overflow-hidden rounded">
@@ -59,16 +59,16 @@ export const NewsCard: React.FC<NewsCardProps> = ({ article, variant = 'vertical
           />
         </div>
         <div className="w-2/3">
-          <span className="text-[#004a99] text-[10px] font-bold uppercase tracking-wider mb-1 block">
+          <span className="text-[#004a99] dark:text-blue-400 text-[10px] font-bold uppercase tracking-wider mb-1 block">
             {article.category}
           </span>
-          <h3 className="text-sm md:text-base font-bold text-gray-900 line-clamp-2 group-hover:text-[#004a99] transition-colors mb-2">
+          <h3 className="text-sm md:text-base font-bold text-gray-900 dark:text-white line-clamp-2 group-hover:text-[#004a99] dark:group-hover:text-blue-400 transition-colors mb-2">
             {article.title}
           </h3>
-          <p className="hidden md:block text-gray-600 text-xs line-clamp-2 mb-2">
+          <p className="hidden md:block text-gray-600 dark:text-gray-400 text-xs line-clamp-2 mb-2">
             {article.summary}
           </p>
-          <div className="text-[10px] text-gray-500">
+          <div className="text-[10px] text-gray-500 dark:text-gray-500">
             {timeAgo}
           </div>
         </div>
@@ -79,13 +79,13 @@ export const NewsCard: React.FC<NewsCardProps> = ({ article, variant = 'vertical
   if (variant === 'compact') {
     return (
       <div 
-        className="py-3 border-b border-gray-100 last:border-0 group cursor-pointer"
+        className="py-3 border-b border-gray-100 dark:border-gray-800 last:border-0 group cursor-pointer"
         onClick={() => onClick?.(article)}
       >
-        <h3 className="text-sm font-bold text-gray-800 line-clamp-2 group-hover:text-[#004a99] transition-colors mb-1">
+        <h3 className="text-sm font-bold text-gray-800 dark:text-gray-200 line-clamp-2 group-hover:text-[#004a99] dark:group-hover:text-blue-400 transition-colors mb-1">
           {article.title}
         </h3>
-        <div className="text-[10px] text-gray-500 uppercase font-semibold">
+        <div className="text-[10px] text-gray-500 dark:text-gray-500 uppercase font-semibold">
           {article.category} • {timeAgo}
         </div>
       </div>
@@ -108,10 +108,10 @@ export const NewsCard: React.FC<NewsCardProps> = ({ article, variant = 'vertical
       <span className="text-[#ed1c24] text-[10px] font-bold uppercase tracking-wider mb-1 block">
         {article.category}
       </span>
-      <h3 className="text-base font-bold text-gray-900 line-clamp-2 group-hover:text-[#004a99] transition-colors mb-2">
+      <h3 className="text-base font-bold text-gray-900 dark:text-white line-clamp-2 group-hover:text-[#004a99] dark:group-hover:text-blue-400 transition-colors mb-2">
         {article.title}
       </h3>
-      <div className="text-xs text-gray-500">
+      <div className="text-xs text-gray-500 dark:text-gray-500">
         {timeAgo}
       </div>
     </div>

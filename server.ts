@@ -12,8 +12,16 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const prisma = new PrismaClient();
-const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key';
+const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key-change-me-in-production';
 const PORT = 3000;
+
+if (!process.env.JWT_SECRET) {
+  console.warn('⚠️ WARNING: JWT_SECRET is not defined in .env. Using default insecure secret.');
+}
+
+if (!process.env.DATABASE_URL) {
+  console.warn('⚠️ WARNING: DATABASE_URL is not defined in .env. Prisma will use the default URL from schema.prisma.');
+}
 
 // Multer setup for media uploads
 const storage = multer.diskStorage({
@@ -77,63 +85,78 @@ async function startServer() {
 
   // --- ARTICLE ROUTES ---
   app.get('/api/articles', async (req, res) => {
-    const { status, category, authorId } = req.query;
-    const articles = await prisma.article.findMany({
-      where: {
-        status: status as string || undefined,
-        categoryId: category ? parseInt(category as string) : undefined,
-        authorId: authorId ? parseInt(authorId as string) : undefined,
-      },
-      include: { author: { select: { name: true } }, category: true, tags: true },
-      orderBy: { createdAt: 'desc' }
-    });
-    res.json(articles);
+    try {
+      const { status, category, authorId } = req.query;
+      const articles = await prisma.article.findMany({
+        where: {
+          status: status as string || undefined,
+          categoryId: category ? parseInt(category as string) : undefined,
+          authorId: authorId ? parseInt(authorId as string) : undefined,
+        },
+        include: { author: { select: { name: true } }, category: true, tags: true },
+        orderBy: { createdAt: 'desc' }
+      });
+      res.json(articles);
+    } catch (err) {
+      console.error('Error fetching articles:', err);
+      res.status(500).json({ message: 'Internal server error', error: String(err) });
+    }
   });
 
   app.get('/api/articles/:slug', async (req, res) => {
-    const article = await prisma.article.findUnique({
-      where: { slug: req.params.slug },
-      include: { author: { select: { name: true } }, category: true, tags: true }
-    });
-    if (!article) return res.status(404).json({ message: 'Article not found' });
-    
-    // Increment views
-    await prisma.article.update({
-      where: { id: article.id },
-      data: { views: { increment: 1 } }
-    });
-    
-    res.json(article);
+    try {
+      const article = await prisma.article.findUnique({
+        where: { slug: req.params.slug },
+        include: { author: { select: { name: true } }, category: true, tags: true }
+      });
+      if (!article) return res.status(404).json({ message: 'Article not found' });
+      
+      // Increment views
+      await prisma.article.update({
+        where: { id: article.id },
+        data: { views: { increment: 1 } }
+      });
+      
+      res.json(article);
+    } catch (err) {
+      console.error('Error fetching article:', err);
+      res.status(500).json({ message: 'Internal server error' });
+    }
   });
 
   app.post('/api/articles', authenticate, async (req: any, res) => {
-    const { title, content, excerpt, featuredImage, categoryId, tags, status } = req.body;
-    const slug = title.toLowerCase().replace(/ /g, '-') + '-' + Date.now();
-    
-    // Role check for status
-    let finalStatus = 'draft';
-    if (req.user.role === 'admin' || req.user.role === 'editor') {
-      finalStatus = status || 'draft';
-    } else {
-      finalStatus = status === 'review' ? 'review' : 'draft';
-    }
-
-    const article = await prisma.article.create({
-      data: {
-        title,
-        slug,
-        content,
-        excerpt,
-        featuredImage,
-        status: finalStatus,
-        authorId: req.user.id,
-        categoryId: parseInt(categoryId),
-        tags: {
-          connect: tags?.map((id: number) => ({ id })) || []
-        }
+    try {
+      const { title, content, excerpt, featuredImage, categoryId, tags, status } = req.body;
+      const slug = title.toLowerCase().replace(/ /g, '-') + '-' + Date.now();
+      
+      // Role check for status
+      let finalStatus = 'draft';
+      if (req.user.role === 'admin' || req.user.role === 'editor') {
+        finalStatus = status || 'draft';
+      } else {
+        finalStatus = status === 'review' ? 'review' : 'draft';
       }
-    });
-    res.json(article);
+
+      const article = await prisma.article.create({
+        data: {
+          title,
+          slug,
+          content,
+          excerpt,
+          featuredImage,
+          status: finalStatus,
+          authorId: req.user.id,
+          categoryId: parseInt(categoryId),
+          tags: {
+            connect: tags?.map((id: number) => ({ id })) || []
+          }
+        }
+      });
+      res.json(article);
+    } catch (err) {
+      console.error('Error creating article:', err);
+      res.status(500).json({ message: 'Internal server error' });
+    }
   });
 
   app.put('/api/articles/:id', authenticate, async (req: any, res) => {
@@ -186,6 +209,20 @@ async function startServer() {
       data: { name, slug: name.toLowerCase().replace(/ /g, '-') }
     });
     res.json(category);
+  });
+
+  app.put('/api/categories/:id', authenticate, authorize(['admin', 'editor']), async (req, res) => {
+    const { name } = req.body;
+    const category = await prisma.category.update({
+      where: { id: parseInt(req.params.id) },
+      data: { name, slug: name.toLowerCase().replace(/ /g, '-') }
+    });
+    res.json(category);
+  });
+
+  app.delete('/api/categories/:id', authenticate, authorize(['admin', 'editor']), async (req, res) => {
+    await prisma.category.delete({ where: { id: parseInt(req.params.id) } });
+    res.json({ message: 'Category deleted' });
   });
 
   app.get('/api/tags', async (req, res) => {
