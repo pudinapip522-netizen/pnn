@@ -14,18 +14,23 @@ export default function Header() {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('pnn-theme');
-      return saved === 'dark';
+      if (saved) return saved === 'dark';
+      // Default to light mode if no preference saved
+      return false;
     }
     return false;
   });
 
   useEffect(() => {
-    const root = window.document.documentElement;
+    const root = document.documentElement;
+    const body = document.body;
     if (isDarkMode) {
       root.classList.add('dark');
+      body.classList.add('dark');
       localStorage.setItem('pnn-theme', 'dark');
     } else {
       root.classList.remove('dark');
+      body.classList.remove('dark');
       localStorage.setItem('pnn-theme', 'light');
     }
   }, [isDarkMode]);
