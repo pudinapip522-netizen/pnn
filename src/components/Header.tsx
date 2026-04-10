@@ -14,18 +14,18 @@ export default function Header() {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('pnn-theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return saved === 'dark';
     }
     return false;
   });
 
   useEffect(() => {
+    const root = window.document.documentElement;
     if (isDarkMode) {
-      document.documentElement.classList.add('dark');
+      root.classList.add('dark');
       localStorage.setItem('pnn-theme', 'dark');
     } else {
-      document.documentElement.classList.remove('dark');
+      root.classList.remove('dark');
       localStorage.setItem('pnn-theme', 'light');
     }
   }, [isDarkMode]);
@@ -60,16 +60,16 @@ export default function Header() {
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
-        <div className="flex-1 flex flex-col items-center md:items-start">
-          <div className="flex items-center gap-1.5 md:gap-2">
-            <div className="w-7 h-7 md:w-10 md:h-10 bg-[#004a99] rounded md:rounded-lg flex items-center justify-center shadow-md md:shadow-lg shadow-blue-200 dark:shadow-none">
-              <span className="text-white font-black text-lg md:text-2xl tracking-tighter">P</span>
+        <div className="flex-1 flex flex-col items-center md:items-start px-2">
+          <div className="flex items-center gap-1 md:gap-2">
+            <div className="w-6 h-6 md:w-10 md:h-10 bg-[#004a99] rounded-sm md:rounded-lg flex items-center justify-center shadow-md md:shadow-lg shadow-blue-200 dark:shadow-none">
+              <span className="text-white font-black text-sm md:text-2xl tracking-tighter">P</span>
             </div>
-            <h1 className="text-xl md:text-4xl font-black tracking-tighter text-[#004a99] dark:text-blue-400 flex items-center gap-0.5 md:gap-1">
+            <h1 className="text-lg md:text-4xl font-black tracking-tighter text-[#004a99] dark:text-blue-400 flex items-center gap-0.5 md:gap-1">
               PNN <span className="text-[#ed1c24]">NEWS</span>
             </h1>
           </div>
-          <p className="text-[7px] md:text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-[0.15em] mt-0 md:mt-0.5 ml-0.5 md:ml-1 leading-none">
+          <p className="text-[6px] md:text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-[0.15em] mt-0.5 md:mt-0.5 ml-0 md:ml-1 leading-none">
             Poros Narasi Nusantara
           </p>
         </div>
